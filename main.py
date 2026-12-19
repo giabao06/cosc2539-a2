@@ -1,6 +1,10 @@
-def main():
-    print("Hello from cosc2539-a2!")
+from fastapi import FastAPI
+from vulnerable import vuln_rt
 
+app = FastAPI()
 
-if __name__ == "__main__":
-    main()
+app.include_router(vuln_rt)
+
+@app.get('/')
+async def root():
+    return { "message": "test" }
