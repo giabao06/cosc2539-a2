@@ -1,5 +1,7 @@
 from fastapi import APIRouter
 import subprocess
+
+from starlette.responses import HTMLResponse
 from db import get_connection
 
 vuln_rt = APIRouter(
@@ -33,12 +35,9 @@ def save_message(msg: str):
         "success": "true",
         "message": msg
     }
-@vuln_rt.get("/message")
+@vuln_rt.get("/message", response_class=HTMLResponse)
 def get_message():
     f = open("message.txt", "r")
     msg_r = f.readline()
     f.close()
-    return {
-        "success": "true",
-        "message": msg_r
-    }
+    return f"<!DOCTYPE HTML><html><body><p>{msg_r}</p></body></html>"
