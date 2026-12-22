@@ -5,6 +5,7 @@ import Sqlinject from './sqlinject.vue';
 import Shellinject from './shellinject.vue';
 import Xss from './xss.vue';
 
+const safe = ref(false)
 const routes = {
   '/sqli': Sqlinject,
   '/shelli': Shellinject,
@@ -25,6 +26,14 @@ const currView = computed(() => {
 <template>
   <div id="head" class="justify-center">
     <h1 class="text-center">COSC2539 Assignment 2 Demo App</h1>
+    <div class = "d-flex align-middle justify-center">
+      <v-switch
+        v-model="safe"
+        label="Use safe endpoints"
+        @click="safe.value=!safe.value"
+        >
+      </v-switch>
+    </div>
     <div class="d-flex align-middle justify-center">
       <a href="#/sqli" class="mx-1"><v-btn>SQL Injection</v-btn></a>
       <a href="#/xss" class="mx-1"><v-btn>Stored XSS</v-btn></a>
@@ -33,7 +42,7 @@ const currView = computed(() => {
     </div>
   </div>
 <div id="main-content" class="d-flex align-middle justify-center">
-  <component :is="currView"/>
+  <component :is="currView" :safe="safe" />
 </div>
 </template>
 

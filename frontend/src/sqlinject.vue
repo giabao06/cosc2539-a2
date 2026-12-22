@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { ref } from "vue"
+import { ref, defineProps } from "vue"
 const rules = {
   required: value => !!value || 'Required field',
 }
+
+const props = defineProps(['safe'])
 
 const products = ref([])
 
@@ -10,7 +12,8 @@ async function search() {
   const input = document.getElementById("input").value;
   if (input.length !== 0) {
     try {
-      const res = await fetch(`/api/vuln/shopsearch?name=${encodeURIComponent(input)}`, {
+      let req_url = (!props.safe) ? "/api/vuln/shopsearch?name=" : "/api/safe/shopsearch?name="
+      const res = await fetch(`${req_url}${encodeURIComponent(input)}`, {
         method: "GET"
       })
       if (res.ok) {
@@ -25,7 +28,7 @@ async function search() {
 </script>
 
 <template>
-  <div>
+  <div class="w-50">
     <h2 class="text-center">SQL Injection</h2>
     <p>Welcome to the store! Search for a product below...</p>
     <v-text-field :rules="[rules.required]" class= "py-2" id="input" label="Search something..."></v-text-field>
