@@ -3,10 +3,12 @@ import { ref, computed } from 'vue'
 import 'vuetify/styles'
 import Sqlinject from './sqlinject.vue';
 import Shellinject from './shellinject.vue';
+import Xss from './xss.vue';
 
 const routes = {
   '/sqli': Sqlinject,
-  '/shelli': Shellinject
+  '/shelli': Shellinject,
+  '/xss': Xss
 }
 
 const currPath = ref(window.location.hash)
@@ -25,7 +27,7 @@ const currView = computed(() => {
     <h1 class="text-center">COSC2539 Assignment 2 Demo App</h1>
     <div class="d-flex align-middle justify-center">
       <a href="#/sqli" class="mx-1"><v-btn>SQL Injection</v-btn></a>
-      <a href="#/" class="mx-1"><v-btn>Stored XSS</v-btn></a>
+      <a href="#/xss" class="mx-1"><v-btn>Stored XSS</v-btn></a>
       <a href="#/shelli" class="mx-1"><v-btn>Shell Injection</v-btn></a>
       <a href="#/" class="mx-1"><v-btn></v-btn></a>
     </div>
