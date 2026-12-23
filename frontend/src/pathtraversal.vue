@@ -13,7 +13,7 @@ const msg = ref("Nothing yet...")
 async function sendreq() {
   if (input.value.length !== 0) {
     try {
-      const req_url: string = (!props.safe) ? "/api/vuln/file?name=" : "/api/safe/file?name="
+      const req_url: string = (!props.safe) ? "/api/vuln/file?name=" : "/api/safe/file/"
       const res = await fetch(`${req_url}${encodeURIComponent(input.value)}`, {
         method: "GET"
       })
