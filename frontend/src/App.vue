@@ -4,12 +4,14 @@ import 'vuetify/styles'
 import Sqlinject from './sqlinject.vue';
 import Shellinject from './shellinject.vue';
 import Xss from './xss.vue';
+import Pathtraversal from './pathtraversal.vue';
 
 const safe = ref(false)
 const routes = {
   '/sqli': Sqlinject,
   '/shelli': Shellinject,
-  '/xss': Xss
+  '/xss': Xss,
+  '/patht': Pathtraversal
 }
 
 const currPath = ref(window.location.hash)
@@ -38,7 +40,7 @@ const currView = computed(() => {
       <a href="#/sqli" class="mx-1"><v-btn>SQL Injection</v-btn></a>
       <a href="#/xss" class="mx-1"><v-btn>Stored XSS</v-btn></a>
       <a href="#/shelli" class="mx-1"><v-btn>Shell Injection</v-btn></a>
-      <a href="#/" class="mx-1"><v-btn></v-btn></a>
+      <a href="#/patht" class="mx-1"><v-btn>Path Traversal</v-btn></a>
     </div>
   </div>
 <div id="main-content" class="d-flex align-middle justify-center">

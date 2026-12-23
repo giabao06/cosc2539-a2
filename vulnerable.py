@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 import subprocess
-
-from starlette.responses import HTMLResponse
+import os
+from starlette.responses import HTMLResponse, PlainTextResponse
 from db import get_connection
 
 vuln_rt = APIRouter(
@@ -41,3 +41,10 @@ def get_message():
     msg_r = f.readline()
     f.close()
     return f"<!DOCTYPE HTML><html><body><p>{msg_r}</p></body></html>"
+
+@vuln_rt.get("/file", response_class=PlainTextResponse)
+def get_file(name: str):
+    path = os.path.abspath(f'public/{name}')
+    f = open(path, "r")
+    t = f.read()
+    return t
