@@ -21,4 +21,4 @@ This project uses a Python backend with the FastAPI framework and a Vue frontend
   - Run `uv run fastapi dev` to start the backend.
 - For the frontend:
   - In the `frontend` directory, run `npm i` then `npm run build`
-  - Copy the `dist` directory to the root of the project so FastAPI can serve it.
+  - Move the `dist` directory to the root of the project so FastAPI can serve it.

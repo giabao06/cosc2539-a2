@@ -5,6 +5,4 @@ app = FastAPI()
 
 app.include_router(vuln_rt)
 
-@app.get('/')
-async def root():
-    return { "message": "test" }
+app.frontend("/", directory="dist")
