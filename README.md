@@ -12,7 +12,7 @@ Deliberately vulnerable web app to demonstrate four web attacks and its "fixes",
 
 This project uses a Python backend with the FastAPI framework and a Vue frontend.
 
-## Setup and install
+## Setup and run
 
 - It's recommended to run this on linux because of the shell injection code not being tested on Windows.
 - Install `uv` and `node`, as well as [Qalculate](https://qalculate.github.io/) for the shell injection demo
