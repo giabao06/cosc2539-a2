@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, type Component } from 'vue'
 import 'vuetify/styles'
 import Sqlinject from './sqlinject.vue';
 import Shellinject from './shellinject.vue';
 import Xss from './xss.vue';
 import Pathtraversal from './pathtraversal.vue';
 
-const safe = ref(false)
-const routes = {
+const safe = ref<boolean>(false)
+const routes: Record<string, Component> = {
   '/sqli': Sqlinject,
   '/shelli': Shellinject,
   '/xss': Xss,
@@ -32,7 +32,6 @@ const currView = computed(() => {
       <v-switch
         v-model="safe"
         label="Use safe endpoints"
-        @click="safe.value=!safe.value"
         >
       </v-switch>
     </div>

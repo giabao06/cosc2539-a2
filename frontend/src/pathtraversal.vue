@@ -4,16 +4,17 @@ import { ref, defineProps } from "vue"
 const props = defineProps(['safe'])
 
 const rules = {
-  required: value => !!value || 'Required field',
+  required: (value: string) => !!value || 'Required field',
 }
 
-let msg = ref("Nothing yet...")
+const input = ref("")
+
+const msg = ref("Nothing yet...")
 async function sendreq() {
-  const input = document.getElementById("file-input").value;
-  if (input.length !== 0) {
+  if (input.value.length !== 0) {
     try {
-      let req_url = (!props.safe) ? "/api/vuln/file?name=" : "/api/safe/file?name="
-      const res = await fetch(`${req_url}${encodeURIComponent(input)}`, {
+      const req_url: string = (!props.safe) ? "/api/vuln/file?name=" : "/api/safe/file?name="
+      const res = await fetch(`${req_url}${encodeURIComponent(input.value)}`, {
         method: "GET"
       })
       if (res.ok) {
@@ -22,8 +23,9 @@ async function sendreq() {
       } else {
         msg.value = "error"
       }
-    } catch (e) {
+    } catch (e: unknown) {
       msg.value = "error"
+      console.log(e)
     }
   }
 }
@@ -33,7 +35,7 @@ async function sendreq() {
   <div class="w-50">
     <h2 class="text-center">Path Traversal</h2>
     <p>There's a few files on here you can check out. Maybe try hi.txt?</p>
-    <v-text-field :rules="[rules.required]" class= "py-2" id="file-input" label="Enter file name"></v-text-field>
+    <v-text-field v-model="input" :rules="[rules.required]" class= "py-2" id="file-input" label="Enter file name"></v-text-field>
     <v-btn @click="sendreq">See that file</v-btn>
     <h3 class="text-center">File content</h3>
     <div id="result">{{ msg }}</div>

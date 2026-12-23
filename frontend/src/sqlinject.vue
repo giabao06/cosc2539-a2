@@ -1,19 +1,21 @@
 <script setup lang="ts">
 import { ref, defineProps } from "vue"
+import type { Product } from "./Product"
+
 const rules = {
-  required: value => !!value || 'Required field',
+  required: (value: string) => !!value || 'Required field',
 }
 
 const props = defineProps(['safe'])
 
-const products = ref([])
+const products = ref<Array<Product>>([])
+const input = ref("")
 
 async function search() {
-  const input = document.getElementById("input").value;
-  if (input.length !== 0) {
+  if (input.value.length !== 0) {
     try {
-      let req_url = (!props.safe) ? "/api/vuln/shopsearch?name=" : "/api/safe/shopsearch?name="
-      const res = await fetch(`${req_url}${encodeURIComponent(input)}`, {
+      const req_url: string = (!props.safe) ? "/api/vuln/shopsearch?name=" : "/api/safe/shopsearch?name="
+      const res = await fetch(`${req_url}${encodeURIComponent(input.value)}`, {
         method: "GET"
       })
       if (res.ok) {
@@ -21,7 +23,7 @@ async function search() {
         console.log(products.value)
       }
     } catch (e) {
-      status.value = "error"
+      console.log(e)
     }
   }
 }
@@ -31,7 +33,7 @@ async function search() {
   <div class="w-50">
     <h2 class="text-center">SQL Injection</h2>
     <p>Welcome to the store! Search for a product below...</p>
-    <v-text-field :rules="[rules.required]" class= "py-2" id="input" label="Search something..."></v-text-field>
+    <v-text-field v-model="input" :rules="[rules.required]" class= "py-2" id="input" label="Search something..."></v-text-field>
     <v-btn @click="search">Search!</v-btn>
     <h3 class="text-center">Items</h3>
     <div>
