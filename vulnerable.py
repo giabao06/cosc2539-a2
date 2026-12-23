@@ -11,7 +11,7 @@ vuln_rt = APIRouter(
 @vuln_rt.post("/calc")
 async def calculate_vuln(input: str):
     # use qalculate to calculate stuff
-    calc_result = subprocess.check_output(f"/usr/bin/qalc {input}", shell=True)
+    calc_result = subprocess.check_output(f"qalc {input}", shell=True)
     return { "result": calc_result }
 
 @vuln_rt.get("/shopsearch")

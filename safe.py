@@ -19,7 +19,7 @@ async def calculate_vuln(input: str):
         sub = sanitize.group()
     input_s = input.replace(sub, "")
     # use qalculate to calculate stuff
-    calc_result = subprocess.check_output(f"/usr/bin/qalc {input_s}", shell=True)
+    calc_result = subprocess.check_output(f"qalc {input_s}", shell=True)
     return { "result": calc_result }
 
 @safe_rt.get("/shopsearch")
