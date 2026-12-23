@@ -55,7 +55,13 @@ def save_message(msg: str):
 def get_message():
     f = open("message.txt", "r")
     msg_r = f.readline()
+    # sanitize input before sending
+    sub = ""
+    sanitize = re.search('<script>[A-z0-9()\'\"]*</script>', msg_r)
+    if sanitize:
+        sub = sanitize.group()
+    msg_s = msg_r.replace(sub, "")
     f.close()
-    return f"<!DOCTYPE HTML><html><body><p>{msg_r}</p></body></html>"
+    return f"<!DOCTYPE HTML><html><body><p>{msg_s}</p></body></html>"
 
 # /api/safe/file will be mounted in main.py instead.
