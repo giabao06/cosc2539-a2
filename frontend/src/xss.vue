@@ -21,6 +21,8 @@ async function sendmsg() {
       if (res.ok) {
         const val = await res.json()
         status.value = val.success == "true" ? "Message saved" : 'error'
+      } else {
+        status.value = "error"
       }
     } catch (e) {
       status.value = "error"
